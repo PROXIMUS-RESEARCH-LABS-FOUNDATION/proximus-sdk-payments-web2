@@ -23,6 +23,9 @@ class Payment:
     payment_reference: str
     merchant_reference: str
     customer_hash: str | None = None
+    beneficiary_reference: str | None = None
+    context: dict | None = None
+    signals: dict | None = None
 
 
 def to_minor_units(amount: str, decimals: int = 2) -> str:
@@ -52,6 +55,8 @@ def payment_action(payment: Payment) -> Action:
         "card_payment" if payment.kind == "card" else "bank_transfer",
         payment.origin,
         {
+            **(payment.signals or {}),
+            **({"beneficiary_reference": text(payment.beneficiary_reference, "beneficiary reference")} if payment.beneficiary_reference else {}),
             "amount_minor": amount,
             "currency": payment.currency,
             "payment_reference": text(payment.payment_reference, "payment reference"),
@@ -60,6 +65,7 @@ def payment_action(payment: Payment) -> Action:
             ),
         },
         user_ref_hash=payment.customer_hash,
+        context=payment.context,
     ).validated()
 
 

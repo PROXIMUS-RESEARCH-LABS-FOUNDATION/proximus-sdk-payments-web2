@@ -7,14 +7,17 @@ import (
 )
 
 type Payment struct {
-	RequestID         string `json:"request_id"`
-	Origin            string `json:"origin"`
-	Kind              string `json:"kind"`
-	AmountMinor       string `json:"amount_minor"`
-	Currency          string `json:"currency"`
-	PaymentReference  string `json:"payment_reference"`
-	MerchantReference string `json:"merchant_reference"`
-	CustomerHash      string `json:"customer_hash,omitempty"`
+	BeneficiaryReference string         `json:"beneficiary_reference,omitempty"`
+	Context              map[string]any `json:"context,omitempty"`
+	Signals              map[string]any `json:"signals,omitempty"`
+	RequestID            string         `json:"request_id"`
+	Origin               string         `json:"origin"`
+	Kind                 string         `json:"kind"`
+	AmountMinor          string         `json:"amount_minor"`
+	Currency             string         `json:"currency"`
+	PaymentReference     string         `json:"payment_reference"`
+	MerchantReference    string         `json:"merchant_reference"`
+	CustomerHash         string         `json:"customer_hash,omitempty"`
 }
 
 func ToMinorUnits(amount string, decimals int) (string, error) {
@@ -52,7 +55,21 @@ func PaymentAction(p Payment) (Action, error) {
 	if p.Kind == "bank" {
 		kind = "bank_transfer"
 	}
-	return (Action{RequestID: p.RequestID, Origin: p.Origin, Network: "bank", ActionType: kind, UserRefHash: p.CustomerHash, Payload: map[string]any{"amount_minor": p.AmountMinor, "currency": p.Currency, "payment_reference": p.PaymentReference, "merchant_reference": p.MerchantReference}}).snapshot()
+	payload := map[string]any{}
+	for k, v := range p.Signals {
+		payload[k] = v
+	}
+	payload["amount_minor"] = p.AmountMinor
+	payload["currency"] = p.Currency
+	payload["payment_reference"] = p.PaymentReference
+	payload["merchant_reference"] = p.MerchantReference
+	if p.BeneficiaryReference != "" {
+		if e := text(p.BeneficiaryReference, "beneficiary reference", 256); e != nil {
+			return Action{}, e
+		}
+		payload["beneficiary_reference"] = p.BeneficiaryReference
+	}
+	return (Action{RequestID: p.RequestID, Origin: p.Origin, Network: "bank", ActionType: kind, UserRefHash: p.CustomerHash, Payload: payload, Context: p.Context}).snapshot()
 }
 func (c *Client) ReviewPayment(ctx context.Context, p Payment) (Review, error) {
 	a, e := PaymentAction(p)

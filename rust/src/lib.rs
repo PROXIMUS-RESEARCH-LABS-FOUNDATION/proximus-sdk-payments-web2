@@ -4,3 +4,6 @@ mod core;
 mod payments;
 pub use core::*;
 pub use payments::*;
+
+mod protection;
+pub use protection::*;
