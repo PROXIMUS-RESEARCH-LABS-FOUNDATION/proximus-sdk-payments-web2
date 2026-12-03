@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // Copyright 2026 PROXIMUS Research Labs Foundation
 export * from "./core.js";
+export * from "./payment.js";
 import { createClient, integer, oneOf, ProximusError, reviewAndExecute, text, validateAction, type Json, type ClientOptions, type RequestOptions, type Reviewer, type ReviewAction } from "./core.js";
 /** Decimal-string conversion, with no floating point. Supply the currency's minor-unit exponent. */
 export function toMinorUnits(amount: string, decimals = 2): string {
