@@ -1,0 +1,9 @@
+{
+  "request_id": "fixture_001",
+  "origin": "https://merchant.example",
+  "kind": "card",
+  "amount_minor": "1000",
+  "currency": "USD",
+  "payment_reference": "pi_example",
+  "merchant_reference": "merchant_01"
+}

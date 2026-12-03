@@ -1,0 +1,129 @@
+{
+  "cases": [
+    {
+      "name": "fixture_001",
+      "input": {
+        "request_id": "fixture_001",
+        "origin": "https://merchant.example",
+        "kind": "card",
+        "amount_minor": "1000",
+        "currency": "USD",
+        "payment_reference": "pi_example",
+        "merchant_reference": "merchant_01"
+      },
+      "expected": {
+        "request_id": "fixture_001",
+        "origin": "https://merchant.example",
+        "network": "bank",
+        "action_type": "card_payment",
+        "payload": {
+          "amount_minor": "1000",
+          "currency": "USD",
+          "payment_reference": "pi_example",
+          "merchant_reference": "merchant_01"
+        }
+      }
+    },
+    {
+      "name": "bank_large",
+      "input": {
+        "request_id": "bank_large",
+        "origin": "https://merchant.example",
+        "kind": "bank",
+        "amount_minor": "10000000000000000000001",
+        "currency": "USD",
+        "payment_reference": "bank_example",
+        "merchant_reference": "merchant_01",
+        "customer_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "expected": {
+        "request_id": "bank_large",
+        "origin": "https://merchant.example",
+        "network": "bank",
+        "action_type": "bank_transfer",
+        "payload": {
+          "amount_minor": "10000000000000000000001",
+          "currency": "USD",
+          "payment_reference": "bank_example",
+          "merchant_reference": "merchant_01"
+        },
+        "user_ref_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    }
+  ],
+  "invalid": [
+    {
+      "name": "bad_id",
+      "input": {
+        "request_id": "bad/id",
+        "origin": "https://merchant.example",
+        "kind": "card",
+        "amount_minor": "1000",
+        "currency": "USD",
+        "payment_reference": "pi_example",
+        "merchant_reference": "merchant_01"
+      }
+    },
+    {
+      "name": "bad_origin",
+      "input": {
+        "request_id": "fixture_001",
+        "origin": "file:///tmp/test",
+        "kind": "card",
+        "amount_minor": "1000",
+        "currency": "USD",
+        "payment_reference": "pi_example",
+        "merchant_reference": "merchant_01"
+      }
+    },
+    {
+      "name": "zero",
+      "input": {
+        "request_id": "fixture_001",
+        "origin": "https://merchant.example",
+        "kind": "card",
+        "amount_minor": "0",
+        "currency": "USD",
+        "payment_reference": "pi_example",
+        "merchant_reference": "merchant_01"
+      }
+    },
+    {
+      "name": "float_amount",
+      "input": {
+        "request_id": "fixture_001",
+        "origin": "https://merchant.example",
+        "kind": "card",
+        "amount_minor": "10.50",
+        "currency": "USD",
+        "payment_reference": "pi_example",
+        "merchant_reference": "merchant_01"
+      }
+    },
+    {
+      "name": "lowercase_currency",
+      "input": {
+        "request_id": "fixture_001",
+        "origin": "https://merchant.example",
+        "kind": "card",
+        "amount_minor": "1000",
+        "currency": "usd",
+        "payment_reference": "pi_example",
+        "merchant_reference": "merchant_01"
+      }
+    },
+    {
+      "name": "invalid_hash",
+      "input": {
+        "request_id": "fixture_001",
+        "origin": "https://merchant.example",
+        "kind": "card",
+        "amount_minor": "1000",
+        "currency": "USD",
+        "payment_reference": "pi_example",
+        "merchant_reference": "merchant_01",
+        "customer_hash": "customer email"
+      }
+    }
+  ]
+}
