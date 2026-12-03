@@ -1,4 +1,4 @@
-import type { Reviewer } from "@proximus/sdk-payments-web2";
+import type { Reviewer } from "@proximuslabs/sdk-payments-web2";
 
 /** YOUR backend must authenticate the user and derive/validate authoritative payment data. */
 export const reviewer: Reviewer = async (action, options) => {

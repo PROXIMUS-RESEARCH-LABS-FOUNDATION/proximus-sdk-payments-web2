@@ -1,6 +1,6 @@
 # Proximus Web2 payments SDK
 
-`@proximus/sdk-payments-web2` - `0.2.0-alpha.2`
+`@proximuslabs/sdk-payments-web2` - `0.2.0-alpha.2`
 
 API-first integration foundation from PROXIMUS Research Labs Foundation. Use the hosted API or a gateway on your own infrastructure. This is an unaudited alpha, not a complete wallet, payment processor or security engine.
 
@@ -32,13 +32,13 @@ For hosted workflows, see [testing tutorials](https://www.proximus.sh/documentat
 Install the SDK in your application:
 
 ```sh
-npm install @proximus/sdk-payments-web2@0.2.0-alpha.2
+npm install @proximuslabs/sdk-payments-web2@0.2.0-alpha.2
 ```
 
 A direct public download is also available:
 
 ```sh
-npm install https://www.proximus.sh/sdk/proximus-sdk-payments-web2-0.2.0-alpha.2.tgz
+npm install https://www.proximus.sh/sdk/proximuslabs-sdk-payments-web2-0.2.0-alpha.2.tgz
 ```
 
 Create an API key in your PROXIMUS dashboard and pass it to the client. The SDK connects to `https://api.proximus.sh` by default. Customers do not deploy the security engine.
@@ -46,7 +46,7 @@ Create an API key in your PROXIMUS dashboard and pass it to the client. The SDK 
 ## Server quickstart
 
 ```js
-import { createPaymentsClient, requireAllow } from "@proximus/sdk-payments-web2";
+import { createPaymentsClient, requireAllow } from "@proximuslabs/sdk-payments-web2";
 
 const client = createPaymentsClient({
   apiKey: process.env.PROXIMUS_API_KEY,
@@ -70,7 +70,7 @@ console.log(review.verdict);
 Build the payment from an authenticated backend order and provider record. Amounts are exact integer strings in the currency's minor unit. The provider remains responsible for authorization, settlement, refunds and reconciliation. Use provider references, never PANs, CVVs, PINs or signing secrets.
 
 ```js
-import { paymentAction } from "@proximus/sdk-payments-web2";
+import { paymentAction } from "@proximuslabs/sdk-payments-web2";
 const action = paymentAction(payment);
 const { result, claim } = await client.protectAndExecute(action, async (reviewed, claim) => {
   return yourPaymentProvider.confirm({

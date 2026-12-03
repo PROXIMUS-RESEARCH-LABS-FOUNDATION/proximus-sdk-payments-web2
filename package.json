@@ -1,5 +1,5 @@
 {
-  "name": "@proximus/sdk-payments-web2",
+  "name": "@proximuslabs/sdk-payments-web2",
   "version": "0.2.0-alpha.2",
   "description": "Proximus payments-web2 API integration SDK - alpha",
   "type": "module",

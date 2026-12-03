@@ -1,5 +1,5 @@
 // Run on your backend with real validated inputs. No signing or charging occurs.
-import { createPaymentsClient, requireAllow } from "@proximus/sdk-payments-web2";
+import { createPaymentsClient, requireAllow } from "@proximuslabs/sdk-payments-web2";
 
 const client = createPaymentsClient({
   apiKey: process.env.PROXIMUS_API_KEY,
