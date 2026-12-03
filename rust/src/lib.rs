@@ -7,3 +7,6 @@ pub use payments::*;
 
 mod protection;
 pub use protection::*;
+
+mod payment;
+pub use payment::*;

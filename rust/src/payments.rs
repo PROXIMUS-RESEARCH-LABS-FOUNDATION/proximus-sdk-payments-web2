@@ -53,9 +53,20 @@ pub fn payment_action(p: &Payment) -> Result<Action> {
     text(&p.payment_reference, 256)?;
     text(&p.merchant_reference, 256)?;
     let mut value = json!({"request_id":p.request_id,"origin":p.origin,"network":"bank","action_type":if p.kind=="card"{"card_payment"}else{"bank_transfer"},"payload":{"amount_minor":p.amount_minor,"currency":p.currency,"payment_reference":p.payment_reference,"merchant_reference":p.merchant_reference}});
-    if let Some(signals)=&p.signals {for(k,v)in signals {if value["payload"].get(k).is_none(){value["payload"][k]=v.clone()}}}
-    if let Some(beneficiary)=&p.beneficiary_reference {text(beneficiary,256)?;value["payload"]["beneficiary_reference"]=json!(beneficiary)}
-    if let Some(context)=&p.context {value["context"]=json!(context)}
+    if let Some(signals) = &p.signals {
+        for (k, v) in signals {
+            if value["payload"].get(k).is_none() {
+                value["payload"][k] = v.clone()
+            }
+        }
+    }
+    if let Some(beneficiary) = &p.beneficiary_reference {
+        text(beneficiary, 256)?;
+        value["payload"]["beneficiary_reference"] = json!(beneficiary)
+    }
+    if let Some(context) = &p.context {
+        value["context"] = json!(context)
+    }
     if let Some(hash) = &p.customer_hash {
         value["user_ref_hash"] = json!(hash)
     }
